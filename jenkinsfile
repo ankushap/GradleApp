@@ -1,0 +1,36 @@
+pipeline {
+    agent any  // Use any available agent
+
+    tools {
+        gradle 'Gradle'
+        jdk 'JDK'  // Ensure this matches the name configured in Jenkins
+    }
+    stages {
+        stage('Checkout') {
+            steps {
+                git branch: 'main', url: 'https://github.com/ankushap/GradleApp.git'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh 'gradle build'  // Run Maven build
+            }
+        }
+
+        stage('Test') {
+            steps {
+                sh 'gradle run'  // Run unit tests
+            }
+        } 
+    }
+
+    post {
+        success {
+            echo 'Build and deployment successful!'
+        }
+        failure {
+            echo 'Build failed!'
+        }
+    }
+}
